@@ -1,60 +1,163 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml" class="h-100">
+<!doctype html>
+<html lang="en">
   <head>
-    <title>Krzysztof Czajkowski homepage</title>
-    <meta name="Description" content="Krzysztof Czajkowski homepage" />
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="keywords" content="Krzysztof Czajkowski, czaja, homepage, profile" />
-    <meta name="author" content="Krzysztof Czajkowski" />
-    <meta name="robots" content="index, follow" />
-
-    <!-- Bootstrap core CSS -->
-    <link href="https://getbootstrap.com/docs/4.4/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="Personal website of Krzysztof Czajkowski, also known as czaja. Find his social profiles, see what he’s been listening to, or get in touch.">
+    <meta name="theme-color" content="#0c0d15">
+    <meta name="author" content="Krzysztof Czajkowski">
+    <title>Krzysztof Czajkowski (czaja) · Personal Website</title>
+    <link rel="canonical" href="https://czajkowski.edu.pl/">
+    <link href="https://getbootstrap.com/docs/4.4/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
     <link href="cover.css" rel="stylesheet">
-
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://czajkowski.edu.pl/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://czajkowski.edu.pl/#person",
+          "name": "Krzysztof Czajkowski",
+          "alternateName": "czaja",
+          "url": "https://czajkowski.edu.pl/",
+          "sameAs": [
+            "https://www.facebook.com/czajkowski.krzysztof",
+            "https://www.linkedin.com/in/czajkowskikrzysztof",
+            "https://last.fm/user/czaja09"
+          ]
+        }
+      }
+    </script>
   </head>
-  <body class="text-center">
-    <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
-      <header class="masthead mb-auto">
-        <div class="inner">
-          <h3 class="masthead-brand">@Home</h3>
-          <nav class="nav nav-masthead justify-content-center">
-            <!-- <a class="nav-link active" href="https://czajkowski.edu.pl">Home</a> -->
-            <a class="nav-link" href="https://www.facebook.com/czajkowski.krzysztof">Facebook</a>
-            <a class="nav-link" href="https://www.linkedin.com/in/czajkowskikrzysztof">LinkedIn</a>
-            <a class="nav-link" href="https://last.fm/user/czaja09">Last.fm</a>
-          </nav>
-        </div>
+  <body>
+    <div class="page container-fluid">
+      <header class="site-header">
+        <a class="header-link" href="./" aria-current="page">
+          <span class="brand-mark" aria-hidden="true">@</span> Home
+        </a>
+        <nav class="social-links" aria-label="Social profiles">
+          <a class="header-link" href="https://www.facebook.com/czajkowski.krzysztof">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h1.7V3.3c-.8-.2-1.6-.3-2.5-.3-2.7 0-4.5 1.6-4.5 4.6V10H8v3h2.7v8z"/>
+            </svg>
+            Facebook
+          </a>
+          <a class="header-link" href="https://www.linkedin.com/in/czajkowskikrzysztof">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="5.5" cy="5.5" r="1.8"/>
+              <path d="M4 9h3v11H4zm5.5 0h3v1.5a4 4 0 0 1 3.4-1.8c2.8 0 4.1 1.8 4.1 4.7V20h-3v-6c0-1.5-.6-2.3-1.9-2.3-1.5 0-2.6 1-2.6 2.7V20h-3z"/>
+            </svg>
+            LinkedIn
+          </a>
+          <a class="header-link" href="https://last.fm/user/czaja09">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 11v2m4-5v8m5-12v16m5-12v8m4-5v2" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Last.fm
+          </a>
+        </nav>
       </header>
 
-      <main role="main" class="inner cover">
-        <h1 class="cover-heading">Hello, stranger.</h1>
-        <p class="lead">My name is Krzysztof Czajkowski, my friends call me <a href="https://www.google.pl/search?q=krzysztof+czaja+czajkowski" class="alert-link">czaja</a>.</br> Feel free to reach out to me if needed.</p>
-        <p class="lead">
-          <a href="https://mailhide.io/e/tmFmd" onclick="mailhidepopup=window.open('https://mailhide.io/e/tmFmd','mailhidepopup','width=580,height=635'); return false;" class="btn btn-lg btn-secondary">Contact</a>
-        </p>
+      <main>
+        <section class="intro" aria-labelledby="intro-title">
+          <div class="intro-copy">
+            <h1 id="intro-title">Well, <span>hello there.</span></h1>
+            <div class="intro-details">
+              <p class="intro-identity">
+                I’m <strong>Krzysztof Czajkowski</strong>,
+                <span class="intro-alias">though my friends know me&nbsp;as&nbsp;<a href="https://www.google.pl/search?q=krzysztof+czaja+czajkowski">czaja</a>.</span>
+              </p>
+              <p class="intro-invitation">Thanks for stopping by, and feel free to say hi anytime.</p>
+            </div>
+            <a class="btn contact" href="https://mailhide.io/e/tmFmd" target="_blank" rel="noopener"
+               aria-label="Contact (opens in a new window)">
+              Contact <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="hero-art">
+            <img class="hero-art-scene" src="smart-home-workstation.webp" width="1200" height="800"
+                 alt="Isometric workstation with a laptop, smart bulb, router, and a four-bay NAS connected by illuminated cables.">
+            <img class="hero-art-light" src="smart-home-light.webp" width="260" height="250" alt="">
+            <svg class="hero-art-effects" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
+              <defs>
+                <g id="cable-routes" fill="none" stroke-width="5" stroke-linecap="round">
+                  <path stroke="#ebd6ff" pathLength="100"
+                        d="M412 715 C431 726 449 743 466 755 C494 771 527 749 552 751 C579 751 601 780 629 801 C647 817 661 817 684 812 L908 762"/>
+                  <path stroke="#b6f3ff" pathLength="100" d="M861 707 L910 758"/>
+                  <path stroke="#b6f3ff" pathLength="100" d="M928 775 L1179 723 Q1188 722 1187 717"/>
+                  <path stroke="#ebd6ff" pathLength="100" d="M1013 554 L1128 527 Q1153 523 1152 489"/>
+                </g>
+              </defs>
+              <use class="cable-pulse" href="#cable-routes"/>
+              <use class="cable-pulse cable-pulse-return" href="#cable-routes"/>
+              <g class="router-lights">
+                <ellipse cx="367" cy="693.3" rx="4.8" ry="5.6"/>
+                <ellipse cx="391.6" cy="687.4" rx="4.8" ry="5.6"/>
+                <ellipse cx="416.9" cy="681.6" rx="4.8" ry="5.6"/>
+              </g>
+              <g class="laptop-switch" transform="translate(819 301) rotate(-13)">
+                <rect x="-33" y="-17" width="66" height="35" rx="17.5"/>
+                <circle cx="15" cy=".5" r="13"/>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <section class="listening" aria-labelledby="listening-title">
+          <div class="listening-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="listening-copy">
+            <h2 id="listening-title">Recently played</h2>
+            <p id="music" aria-live="polite">Find my latest listens on Last.fm.</p>
+          </div>
+          <a class="listening-link" href="https://last.fm/user/czaja09">
+            View on Last.fm <span aria-hidden="true">↗</span>
+          </a>
+        </section>
       </main>
 
-      <footer class="mastfoot mt-auto">
-        <div class="inner ">
-          <p class="footsize">Most recently I listened <a href="https://last.fm/user/czaja09" class="alert-link"><span id="music"></span></a></p>
-          <p class="footsize">Based on <a href="https://getbootstrap.com/">Bootstrap</a>, hosted on <a href="https://github.com/czaja/czaja.github.io">GitHub</a>.</p>
-        </div>
+      <footer class="site-footer">
+        <span class="footer-note">On the internet, as one does.</span>
+        <span>Built with <a href="https://getbootstrap.com/">Bootstrap</a> ·
+          <a href="https://github.com/czaja/czaja.github.io">Source on GitHub</a>
+        </span>
       </footer>
     </div>
 
     <script>
-      function getMusic() {
-        $.get("https://lrhqcc9qy3.execute-api.us-east-1.amazonaws.com/lastfm", function(data, status){
-          if (status == "success") {
-            document.getElementById("music").innerHTML = data;
+      document.querySelector(".contact").addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        const popup = window.open("about:blank", "_blank", "popup,width=580,height=635");
+        if (!popup) return;
+
+        event.preventDefault();
+        popup.opener = null;
+        popup.location.replace(event.currentTarget.href);
+      });
+
+      async function loadRecentTrack() {
+        try {
+          const response = await fetch("https://lrhqcc9qy3.execute-api.us-east-1.amazonaws.com/lastfm");
+          if (!response.ok) return;
+
+          const payload = (await response.text()).trim();
+          const track = response.headers.get("content-type")?.includes("application/json")
+            ? JSON.parse(payload)
+            : payload;
+
+          if (typeof track === "string" && track.trim()) {
+            document.getElementById("music").textContent = track.trim();
           }
-        })
+        } catch {
+          // The Last.fm profile link stays available if the feed is unreachable.
+        }
       }
-      getMusic();
+
+      loadRecentTrack();
     </script>
-    
   </body>
 </html>
-
