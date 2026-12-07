@@ -332,39 +332,33 @@ a:focus-visible {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
-  padding: clamp(1rem, 2.4vw, 1.5rem);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--surface);
+  gap: .85rem;
+  padding: .65rem 1rem .65rem .65rem;
+  border: 1px solid #403652;
+  border-radius: 1.15rem;
+  background: linear-gradient(120deg, #261e39, var(--surface) 68%);
+  box-shadow: inset 0 1px #e6dcff0f;
 }
 
-.listening-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: .65rem;
-  background: #26203e;
-  color: var(--accent);
+.listening-record {
+  display: block;
+  width: clamp(2.85rem, 9vw, 3.65rem);
+  height: auto;
 }
 
-.listening-icon i {
-  width: 2px;
-  height: .55rem;
-  border-radius: 2px;
-  background: currentColor;
+@keyframes spin-record {
+  to { transform: rotate(1turn); }
 }
 
-.listening-icon i:nth-child(2) { height: .95rem; }
-.listening-icon i:nth-child(3) { height: 1.2rem; }
-.listening-icon i:nth-child(4) { height: .75rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .listening-record {
+    animation: spin-record 8s linear infinite;
+  }
+}
 
 .listening h2 {
   margin: 0 0 .2rem;
-  color: var(--muted);
+  color: var(--accent);
   font: 700 .72rem/1.4 var(--mono-font);
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -373,7 +367,9 @@ a:focus-visible {
 .listening p {
   margin: 0;
   overflow-wrap: anywhere;
+  font-size: .95rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .site-footer {
