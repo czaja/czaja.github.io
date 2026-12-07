@@ -385,6 +385,86 @@ a:focus-visible {
   font-family: var(--mono-font);
 }
 
+@media (max-width: 47.99rem) {
+  .page.container-fluid {
+    padding-inline: clamp(.875rem, 4vw, 1.25rem);
+  }
+
+  .site-header,
+  .social-links {
+    flex-wrap: nowrap;
+    gap: clamp(.25rem, 1vw, .5rem);
+  }
+
+  .site-header {
+    padding-block: .5rem;
+  }
+
+  .header-link {
+    flex: none;
+    gap: .25rem;
+    padding-inline: clamp(.375rem, 1.5vw, .75rem);
+    font-size: clamp(.7rem, 2.85vw, .875rem);
+    white-space: nowrap;
+  }
+
+  .header-link svg,
+  .brand-mark {
+    width: .75rem;
+    height: .75rem;
+    font-size: .75rem;
+  }
+
+  .intro {
+    gap: 1rem;
+    padding-block: 1.25rem 1rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(1.95rem, 7.8vw, 3.5rem);
+    line-height: 1.05;
+  }
+
+  .intro h1 span {
+    display: inline;
+  }
+
+  .intro-details {
+    gap: .6rem;
+    margin-block: .95rem;
+  }
+
+  .intro-invitation {
+    padding-block-start: .6rem;
+  }
+
+  .hero-art {
+    justify-self: center;
+    max-width: 28rem;
+  }
+}
+
+@media (max-width: 23.5rem) {
+  .header-link {
+    padding-inline: .3125rem;
+  }
+
+  .social-links svg {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) and (max-height: 43.75rem) {
+  .intro {
+    gap: .75rem;
+    padding-block: 1rem .75rem;
+  }
+
+  .hero-art {
+    max-width: clamp(10rem, calc(120svh - 31.5rem), 28rem);
+  }
+}
+
 @media (min-width: 48rem) {
   .intro {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
