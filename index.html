@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; img-src 'self'; connect-src https://lrhqcc9qy3.execute-api.us-east-1.amazonaws.com; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
           content="Personal website of Krzysztof Czajkowski, also known as czaja. Find his social profiles, see what he’s been listening to, or get in touch.">
@@ -9,9 +11,10 @@
     <meta name="author" content="Krzysztof Czajkowski">
     <title>Krzysztof Czajkowski (czaja) · Personal Website</title>
     <link rel="canonical" href="https://czajkowski.edu.pl/">
-    <link href="https://getbootstrap.com/docs/4.4/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link href="cover.css" rel="stylesheet">
+    <script src="site.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -128,68 +131,5 @@
         </span>
       </footer>
     </div>
-
-    <script>
-      document.querySelector(".contact").addEventListener("click", event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-        const popup = window.open("about:blank", "_blank", "popup,width=580,height=635");
-        if (!popup) return;
-
-        event.preventDefault();
-        popup.opener = null;
-        popup.location.replace(event.currentTarget.href);
-      });
-
-      async function loadRecentTrack() {
-        try {
-          const response = await fetch("https://lrhqcc9qy3.execute-api.us-east-1.amazonaws.com/lastfm");
-          if (!response.ok) return;
-
-          const payload = (await response.text()).trim();
-          const track = response.headers.get("content-type")?.includes("application/json")
-            ? JSON.parse(payload)
-            : payload;
-
-          if (typeof track === "string" && track.trim()) {
-            document.getElementById("music").textContent = track.trim();
-          }
-        } catch {
-          // The Last.fm profile link stays available if the feed is unreachable.
-        }
-      }
-
-      loadRecentTrack();
-
-      const artMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-      const cables = document.querySelectorAll(".cable-routes path");
-
-      function sendPacket(cable, reverse) {
-        if (!artMotion.matches) return;
-
-        const speed = 0.65 + Math.random() * 0.55;
-        const packet = cable.animate([
-          { opacity: 0, strokeDashoffset: "7px" },
-          { opacity: 1, offset: 0.08 },
-          { opacity: 1, offset: 0.92 },
-          { opacity: 0, strokeDashoffset: "-100px" }
-        ], {
-          duration: 180 + cable.getTotalLength() / speed,
-          delay: 50 + Math.random() * 400,
-          direction: reverse ? "reverse" : "normal"
-        });
-        packet.onfinish = () => sendPacket(cable, !reverse);
-      }
-
-      function updateCableMotion() {
-        for (const cable of cables) {
-          for (const packet of cable.getAnimations()) packet.cancel();
-          sendPacket(cable, Math.random() < 0.5);
-        }
-      }
-
-      artMotion.addEventListener("change", updateCableMotion);
-      updateCableMotion();
-    </script>
   </body>
 </html>
