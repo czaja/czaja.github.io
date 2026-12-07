@@ -259,8 +259,9 @@ a:focus-visible {
   pointer-events: none;
 }
 
-.cable-pulse {
-  stroke-dasharray: 8 92;
+.cable-routes path {
+  opacity: 0;
+  stroke-dasharray: 7 110;
 }
 
 .laptop-switch rect {
@@ -284,13 +285,7 @@ a:focus-visible {
   43%, 77% { --lamp-level: 0; }
 }
 
-@keyframes data-pulse {
-  0% { opacity: 0; stroke-dashoffset: 8; }
-  9%, 61% { opacity: 1; }
-  74%, 100% { opacity: 0; stroke-dashoffset: -100; }
-}
-
-@keyframes router-led {
+@keyframes device-led {
   0%, 22%, 100% { fill: #c9f5ff; }
   35%, 84% { fill: #35547f; }
 }
@@ -304,17 +299,8 @@ a:focus-visible {
     display: block;
   }
 
-  .cable-pulse {
-    animation: data-pulse 2.6s linear infinite;
-  }
-
-  .cable-pulse-return {
-    animation-direction: reverse;
-    animation-delay: -.75s;
-  }
-
   .router-lights ellipse {
-    animation: router-led .42s ease-in-out infinite;
+    animation: device-led .42s ease-in-out infinite;
   }
 
   .router-lights ellipse:nth-child(2) {
@@ -325,6 +311,25 @@ a:focus-visible {
   .router-lights ellipse:nth-child(3) {
     animation-duration: .47s;
     animation-delay: -.31s;
+  }
+
+  .nas-lights circle {
+    animation: device-led .83s ease-in-out infinite;
+  }
+
+  .nas-lights circle:nth-child(2) {
+    animation-duration: 1.13s;
+    animation-delay: -.16s;
+  }
+
+  .nas-lights circle:nth-child(3) {
+    animation-duration: .97s;
+    animation-delay: -.51s;
+  }
+
+  .nas-lights circle:nth-child(4) {
+    animation-duration: 1.31s;
+    animation-delay: -.27s;
   }
 }
 

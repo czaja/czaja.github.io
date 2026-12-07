@@ -83,21 +83,23 @@
                  alt="Isometric workstation with a laptop, smart bulb, router, and a four-bay NAS connected by illuminated cables.">
             <img class="hero-art-light" src="smart-home-light.webp" width="260" height="250" alt="">
             <svg class="hero-art-effects" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
-              <defs>
-                <g id="cable-routes" fill="none" stroke-width="5" stroke-linecap="round">
-                  <path stroke="#ebd6ff" pathLength="100"
-                        d="M412 715 C431 726 449 743 466 755 C494 771 527 749 552 751 C579 751 601 780 629 801 C647 817 661 817 684 812 L908 762"/>
-                  <path stroke="#b6f3ff" pathLength="100" d="M861 707 L910 758"/>
-                  <path stroke="#b6f3ff" pathLength="100" d="M928 775 L1179 723 Q1188 722 1187 717"/>
-                  <path stroke="#ebd6ff" pathLength="100" d="M1013 554 L1128 527 Q1153 523 1152 489"/>
-                </g>
-              </defs>
-              <use class="cable-pulse" href="#cable-routes"/>
-              <use class="cable-pulse cable-pulse-return" href="#cable-routes"/>
+              <g class="cable-routes" fill="none" stroke-width="5" stroke-linecap="round">
+                <path stroke="#ebd6ff" pathLength="100"
+                      d="M412 715 C431 726 449 743 466 755 C494 771 527 749 552 751 C579 751 601 780 629 801 C647 817 661 817 684 812 L908 762"/>
+                <path stroke="#b6f3ff" pathLength="100" d="M861 707 L910 758"/>
+                <path stroke="#b6f3ff" pathLength="100" d="M928 775 L1179 723 Q1188 722 1187 717"/>
+                <path stroke="#ebd6ff" pathLength="100" d="M1013 554 L1128 527 Q1153 523 1152 489"/>
+              </g>
               <g class="router-lights">
                 <ellipse cx="367" cy="693.3" rx="4.8" ry="5.6"/>
                 <ellipse cx="391.6" cy="687.4" rx="4.8" ry="5.6"/>
                 <ellipse cx="416.9" cy="681.6" rx="4.8" ry="5.6"/>
+              </g>
+              <g class="nas-lights">
+                <circle cx="1164" cy="582.6" r="3"/>
+                <circle cx="1195.1" cy="587.2" r="3"/>
+                <circle cx="1226.7" cy="592" r="3"/>
+                <circle cx="1258.1" cy="597.1" r="3"/>
               </g>
               <g class="laptop-switch" transform="translate(819 301) rotate(-13)">
                 <rect x="-33" y="-17" width="66" height="35" rx="17.5"/>
@@ -158,6 +160,36 @@
       }
 
       loadRecentTrack();
+
+      const artMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+      const cables = document.querySelectorAll(".cable-routes path");
+
+      function sendPacket(cable, reverse) {
+        if (!artMotion.matches) return;
+
+        const speed = 0.65 + Math.random() * 0.55;
+        const packet = cable.animate([
+          { opacity: 0, strokeDashoffset: "7px" },
+          { opacity: 1, offset: 0.08 },
+          { opacity: 1, offset: 0.92 },
+          { opacity: 0, strokeDashoffset: "-100px" }
+        ], {
+          duration: 180 + cable.getTotalLength() / speed,
+          delay: 50 + Math.random() * 400,
+          direction: reverse ? "reverse" : "normal"
+        });
+        packet.onfinish = () => sendPacket(cable, !reverse);
+      }
+
+      function updateCableMotion() {
+        for (const cable of cables) {
+          for (const packet of cable.getAnimations()) packet.cancel();
+          sendPacket(cable, Math.random() < 0.5);
+        }
+      }
+
+      artMotion.addEventListener("change", updateCableMotion);
+      updateCableMotion();
     </script>
   </body>
 </html>
