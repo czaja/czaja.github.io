@@ -14,16 +14,13 @@ async function loadRecentTrack() {
     const response = await fetch("https://lrhqcc9qy3.execute-api.us-east-1.amazonaws.com/lastfm");
     if (!response.ok) return;
 
-    const payload = (await response.text()).trim();
-    const track = response.headers.get("content-type")?.includes("application/json")
-      ? JSON.parse(payload)
-      : payload;
+    const track = await response.json();
 
-    if (typeof track === "string" && track.trim()) {
-      document.getElementById("music").textContent = track.trim();
+    if (typeof track === "string") {
+      document.getElementById("music").textContent = track.trim() || "No listens recorded yet.";
     }
   } catch {
-    // The Last.fm profile link stays available if the feed is unreachable.
+    // Keep the fallback message if the feed cannot be read.
   }
 }
 
